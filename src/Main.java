@@ -12,8 +12,8 @@ public class Main {
 
         String projectName = "TestForge";
         int totalTestCases = 100;
-        int passedTestCases = 75;
-        int failedTestCases = 25;
+        int passedTestCases = 80;
+        int failedTestCases = 30;
 
         int pendingTestCases = calculatePendingTestCases(
                 totalTestCases,
@@ -29,6 +29,9 @@ public class Main {
 
         System.out
                 .println("Test Cases Passed Percentage: " + calculatePercentage(totalTestCases, passedTestCases) + "%");
+
+        System.out.println("Test Case Execution Results: "
+                + getExecutionStatus(totalTestCases, passedTestCases, failedTestCases));
     }
 
     public static int calculatePendingTestCases(int total, int passed, int failed) {
@@ -50,4 +53,18 @@ public class Main {
         }
         return (passed * 100.0) / total;
     }
+
+    public static String getExecutionStatus(int toal, int passed, int failed) {
+        int sumOfPassedFailedTC = passed + failed;
+        if (sumOfPassedFailedTC == toal) {
+            return "COMPLETED";
+        } else if (sumOfPassedFailedTC < toal) {
+            return "IN PROGRESS";
+        } else if (sumOfPassedFailedTC > toal) {
+            return "INVALID DATA";
+        } else {
+            return "Invalid Test Counts Provided";
+        }
+    }
+
 }
